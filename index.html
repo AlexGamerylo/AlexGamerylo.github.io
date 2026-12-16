@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremy Llerena · Portafolio</title>
+<meta name="description" content="Portafolio de Jeremy Llerena, estudiante de Ingeniería en Computación en la UEES.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Pantalla de carga: constelación naciente con precarga real de paisaje, personaje y fuentes -->
+<div id="entrada" aria-label="Cargando portafolio">
+  <div class="entrada-cielo" aria-hidden="true"></div>
+  <div class="entrada-ocaso" aria-hidden="true"></div>
+  <div class="entrada-contenido">
+    <svg class="entrada-constelacion" viewBox="0 0 320 180" aria-hidden="true">
+      <defs>
+        <radialGradient id="ec-halo-claro">
+          <stop offset="0" stop-color="#fffdf5" stop-opacity=".75"/>
+          <stop offset=".35" stop-color="#fff1c9" stop-opacity=".26"/>
+          <stop offset="1" stop-color="#fff1c9" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ec-halo-ambar">
+          <stop offset="0" stop-color="#fff8e8" stop-opacity=".75"/>
+          <stop offset=".35" stop-color="#ffd98a" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ec-halo-lila">
+          <stop offset="0" stop-color="#fcf8ff" stop-opacity=".75"/>
+          <stop offset=".35" stop-color="#d6bcff" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#d6bcff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="ec-lineas" stroke="#bcd3ff" stroke-width="1.15" stroke-linecap="round">
+        <line class="ec-linea" x1="36" y1="128" x2="88" y2="92"/>
+        <line class="ec-linea" x1="88" y1="92" x2="142" y2="54"/>
+        <line class="ec-linea" x1="142" y1="54" x2="178" y2="102"/>
+        <line class="ec-linea" x1="178" y1="102" x2="226" y2="68"/>
+        <line class="ec-linea" x1="226" y1="68" x2="282" y2="86"/>
+        <line class="ec-linea" x1="178" y1="102" x2="244" y2="134"/>
+      </g>
+      <g class="ec-estrellas">
+        <g class="ec-estrella" transform="translate(36 128)">
+          <g class="ec-pulso">
+            <circle r="13" fill="url(#ec-halo-claro)"/>
+            <path d="M0 -9.5L.85 -.85L8.5 0L.85 .85L0 9.5L-.85 .85L-8.5 0L-.85 -.85Z" fill="#fff6dc" opacity=".88"/>
+            <circle r="1.9" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(88 92)">
+          <g class="ec-pulso">
+            <circle r="15" fill="url(#ec-halo-claro)"/>
+            <path d="M0 -11L.95 -.95L9.8 0L.95 .95L0 11L-.95 .95L-9.8 0L-.95 -.95Z" fill="#fff6dc" opacity=".9"/>
+            <circle r="2.2" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(142 54)">
+          <g class="ec-pulso">
+            <circle r="19" fill="url(#ec-halo-claro)"/>
+            <path d="M0 -14L1.15 -1.15L12.5 0L1.15 1.15L0 14L-1.15 1.15L-12.5 0L-1.15 -1.15Z" fill="#fff6dc" opacity=".94"/>
+            <circle r="2.7" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(178 102)">
+          <g class="ec-pulso">
+            <circle r="15" fill="url(#ec-halo-lila)"/>
+            <path d="M0 -10.5L.9 -.9L9.4 0L.9 .9L0 10.5L-.9 .9L-9.4 0L-.9 -.9Z" fill="#e5d4ff" opacity=".9"/>
+            <circle r="2.1" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(226 68)">
+          <g class="ec-pulso">
+            <circle r="16" fill="url(#ec-halo-claro)"/>
+            <path d="M0 -12L1 -1L10.8 0L1 1L0 12L-1 1L-10.8 0L-1 -1Z" fill="#fff6dc" opacity=".92"/>
+            <circle r="2.4" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(282 86)">
+          <g class="ec-pulso">
+            <circle r="16" fill="url(#ec-halo-ambar)"/>
+            <path d="M0 -11.5L1 -1L10.3 0L1 1L0 11.5L-1 1L-10.3 0L-1 -1Z" fill="#ffe4a6" opacity=".92"/>
+            <circle r="2.3" fill="#ffffff"/>
+          </g>
+        </g>
+        <g class="ec-estrella" transform="translate(244 134)">
+          <g class="ec-pulso">
+            <circle r="13" fill="url(#ec-halo-claro)"/>
+            <path d="M0 -9L.8 -.8L8 0L.8 .8L0 9L-.8 .8L-8 0L-.8 -.8Z" fill="#fff6dc" opacity=".88"/>
+            <circle r="1.8" fill="#ffffff"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <p class="entrada-leyenda" aria-hidden="true">Encendiendo el cielo…</p>
+    <span class="sr-only" id="estado-carga" role="status" aria-live="polite">Cargando el cielo…</span>
+  </div>
+  <button type="button" id="saltar">Saltar</button>
+</div>
+
+<header class="barra">
+  <a class="marca" href="#" data-ir="inicio">Jeremy Llerena</a>
+  <nav aria-label="Secciones">
+    <button type="button" data-ir="sobremi">Sobre mí</button>
+    <button type="button" data-ir="universidad">Universidad</button>
+    <button type="button" data-ir="personales">Personales</button>
+    <button type="button" data-ir="desarrollo">En desarrollo</button>
+  </nav>
+  <button type="button" id="boton-menu" class="boton solo-movil" aria-expanded="false" aria-controls="menu-acciones" aria-label="Menú" title="Menú">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>Menú</span>
+  </button>
+  <div class="acciones" id="menu-acciones">
+    <button type="button" id="sonido" class="boton" aria-pressed="false">Sonido</button>
+    <button type="button" id="movimiento" class="boton" hidden></button>
+    <button type="button" id="ver-lista" class="boton">Ver como lista</button>
+  </div>
+</header>
+
+<div id="escenario" aria-busy="true">
+  <img id="cielo-fondo" src="paisaje/cielo.webp" alt="" aria-hidden="true" decoding="async">
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <svg id="mundo" viewBox="0 1500 1600 900" preserveAspectRatio="xMidYMid slice" role="img"
+       aria-label="Cielo nocturno con constelaciones de proyectos, montañas y un personaje bajo un árbol">
+    <defs>
+      <radialGradient id="brillo">
+        <stop offset="0" stop-color="#fffdf5" stop-opacity=".76"/>
+        <stop offset=".24" stop-color="#fff1c9" stop-opacity=".34"/>
+        <stop offset=".58" stop-color="#ffe7b0" stop-opacity=".09"/>
+        <stop offset="1" stop-color="#fff1c9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="brillo-personales">
+        <stop offset="0" stop-color="#fff8e8" stop-opacity=".78"/>
+        <stop offset=".24" stop-color="#ffd98a" stop-opacity=".36"/>
+        <stop offset=".58" stop-color="#ffc864" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="brillo-desarrollo">
+        <stop offset="0" stop-color="#fcf8ff" stop-opacity=".78"/>
+        <stop offset=".24" stop-color="#d6bcff" stop-opacity=".36"/>
+        <stop offset=".58" stop-color="#be9eff" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#d6bcff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nucleo-universidad">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".42" stop-color="#fffaf0"/>
+        <stop offset=".78" stop-color="#ffefc6"/>
+        <stop offset="1" stop-color="#ffe1a4" stop-opacity=".92"/>
+      </radialGradient>
+      <radialGradient id="nucleo-personales">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".38" stop-color="#fff6df"/>
+        <stop offset=".76" stop-color="#ffd98a"/>
+        <stop offset="1" stop-color="#f5bc54" stop-opacity=".94"/>
+      </radialGradient>
+      <radialGradient id="nucleo-desarrollo">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".38" stop-color="#f8f2ff"/>
+        <stop offset=".76" stop-color="#d6bcff"/>
+        <stop offset="1" stop-color="#b792ff" stop-opacity=".94"/>
+      </radialGradient>
+      <radialGradient id="rayo-universidad">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".28" stop-color="#fff6dc" stop-opacity=".72"/>
+        <stop offset=".68" stop-color="#ffebb8" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#fff6dc" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rayo-personales">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".28" stop-color="#ffe4a6" stop-opacity=".76"/>
+        <stop offset=".68" stop-color="#ffd98a" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rayo-desarrollo">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".28" stop-color="#e5d4ff" stop-opacity=".76"/>
+        <stop offset=".68" stop-color="#d6bcff" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#d6bcff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="halo-luna-exterior">
+        <stop offset="0" stop-color="#b8c9ff" stop-opacity=".2"/>
+        <stop offset=".45" stop-color="#9fb4f5" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#9fb4f5" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="halo-luna-interior">
+        <stop offset="0" stop-color="#f2f5ff" stop-opacity=".46"/>
+        <stop offset=".42" stop-color="#cbd8ff" stop-opacity=".2"/>
+        <stop offset="1" stop-color="#cbd8ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="disco-luna" cx="42%" cy="40%" r="62%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".75" stop-color="#eef2ff"/>
+        <stop offset="1" stop-color="#dde5ff"/>
+      </radialGradient>
+      <linearGradient id="estela" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="130" y2="-56">
+        <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="sombra-personaje" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#010208" stop-opacity=".86"/>
+        <stop offset=".55" stop-color="#010208" stop-opacity=".48"/>
+        <stop offset="1" stop-color="#010208" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="noche-montanas" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.50 0    0    0 0.004
+          0    0.56 0    0 0.010
+          0    0    0.72 0 0.026
+          0    0    0    1 0"/>
+      </filter>
+      <filter id="noche-nubes" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.74 0    0    0 0.005
+          0    0.72 0    0 0.008
+          0    0    0.88 0 0.025
+          0    0    0    1 0"/>
+      </filter>
+      <filter id="noche-personaje" filterUnits="userSpaceOnUse" x="-20" y="-300" width="1250" height="1260" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0.86 0    0    0 0.005
+          0    0.90 0    0 0.012
+          0    0    1.05 0 0.028
+          0    0    0    1 0" result="tenido"/>
+        <feOffset in="SourceAlpha" dx="-4" dy="-6" result="desp"/>
+        <feComposite in="desp" in2="SourceAlpha" operator="out" result="filo"/>
+        <feGaussianBlur in="filo" stdDeviation="2" result="filo-suave"/>
+        <feFlood x="-20" y="-300" width="1250" height="720" flood-color="#cddaff" flood-opacity="0.36" result="luz-alta"/>
+        <feGaussianBlur in="luz-alta" stdDeviation="0 90" result="luz-grad"/>
+        <feComposite in="luz-grad" in2="filo-suave" operator="in" result="borde-luna"/>
+        <feMerge>
+          <feMergeNode in="borde-luna"/>
+          <feMergeNode in="tenido"/>
+        </feMerge>
+      </filter>
+
+      <!-- Capas ilustradas cargadas una sola vez y reutilizadas con <use> -->
+      <image id="img-montanas" href="paisaje/montanas.webp" width="3061" height="1312" decoding="async"/>
+      <image id="img-pradera" href="paisaje/pradera.webp" width="3061" height="1312" decoding="async"/>
+      <!-- Filtros de noche de montañas y nubes: horneados en los .webp (paisaje/hornear.py) para no filtrar en cada cuadro -->
+      <image id="img-nube-1" href="paisaje/nube-1.webp" width="2300" height="200" preserveAspectRatio="xMidYMid meet" decoding="async"/>
+      <image id="img-nube-2" href="paisaje/nube-2.webp" width="2300" height="200" preserveAspectRatio="xMidYMid meet" decoding="async"/>
+      <image id="img-nube-3" href="paisaje/nube-3.webp" width="2300" height="200" preserveAspectRatio="xMidYMid meet" decoding="async"/>
+      <image id="img-nube-4" href="paisaje/nube-4.webp" width="2300" height="200" preserveAspectRatio="xMidYMid meet" decoding="async"/>
+      <image id="img-nube-5" href="paisaje/nube-5.webp" width="2300" height="200" preserveAspectRatio="xMidYMid meet" decoding="async"/>
+
+      <!-- Degradado y máscaras para fundir los bordes y separar la copa de la pradera -->
+      <linearGradient id="pradera-ext" gradientUnits="userSpaceOnUse" x1="0" y1="680" x2="0" y2="1500">
+        <stop offset="0" stop-color="#234150"/>
+        <stop offset=".26" stop-color="#19323f"/>
+        <stop offset=".58" stop-color="#11232e"/>
+        <stop offset=".80" stop-color="#0d1c26"/>
+        <stop offset="1" stop-color="#09131c"/>
+      </linearGradient>
+      <linearGradient id="fundido-izq" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity="1"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="fundido-der" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="fundido-abajo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="corte-copa" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <mask id="mascara-pradera-base" maskUnits="userSpaceOnUse" x="0" y="0" width="3061" height="1312">
+        <rect x="0" y="0" width="1880" height="1312" fill="#fff"/>
+        <rect x="1880" y="745" width="1181" height="567" fill="#fff"/>
+        <rect x="2325" y="690" width="145" height="60" fill="#fff"/>
+        <rect x="0" y="1212" width="3061" height="100" fill="url(#fundido-abajo)"/>
+      </mask>
+      <mask id="mascara-copa" maskUnits="userSpaceOnUse" x="0" y="0" width="3061" height="1312">
+        <rect x="1840" y="0" width="1060" height="722" fill="#fff"/>
+        <rect x="1840" y="722" width="1060" height="36" fill="url(#corte-copa)"/>
+      </mask>
+    </defs>
+
+    <!-- Capa lejana: luna con doble halo -->
+    <g id="capa-lejana">
+      <g id="luna">
+        <circle cx="855" cy="1795" r="280" fill="url(#halo-luna-exterior)"/>
+        <circle cx="855" cy="1795" r="125" fill="url(#halo-luna-interior)"/>
+        <circle cx="855" cy="1795" r="52" fill="url(#disco-luna)"/>
+      </g>
+    </g>
+
+    <!-- Capa de nubes en deriva lenta (la crea escena.js, detrás de constelaciones) -->
+    <g id="capa-nubes" aria-hidden="true"></g>
+
+    <!-- Capa de constelaciones (la crea app.js) -->
+    <g id="capa-cielo">
+      <g id="lineas"></g>
+      <g id="rotulos">
+        <text class="rotulo" x="800" y="610" text-anchor="middle" data-ir="universidad">Proyectos universitarios</text>
+        <text class="rotulo" x="1300" y="300" text-anchor="middle" data-ir="personales">Proyectos personales</text>
+        <text class="rotulo" x="420" y="115" text-anchor="middle" data-ir="desarrollo">En desarrollo</text>
+      </g>
+      <g id="estrellas"></g>
+      <g id="fugaces"></g>
+    </g>
+
+    <!-- Capa media: cordilleras nocturnas (la crea escena.js) -->
+    <g id="capa-montanas" aria-hidden="true"></g>
+
+    <!-- Capa cercana: pradera ilustrada, árbol y personaje (los crean escena.js y personaje.js) -->
+    <g id="capa-suelo"></g>
+  </svg>
+
+  <!-- Textos de cada escena -->
+  <section class="texto t-inicio" data-escena="inicio">
+    <h1 class="letras">Jeremy Llerena</h1>
+    <p>Estudiante de Ingeniería en Computación en la UEES. Hago juegos, apps y páginas web.</p>
+    <p class="pista">Baja para empezar</p>
+  </section>
+
+  <section class="texto t-sobremi" data-escena="sobremi">
+    <div class="sm-pestanas" role="tablist" aria-label="Sobre mí">
+      <button type="button" id="tab-quien" class="sm-tab" role="tab" aria-selected="true" aria-controls="panel-quien" tabindex="0" data-tab="quien">Quién soy</button>
+      <button type="button" id="tab-trabajo" class="sm-tab" role="tab" aria-selected="false" aria-controls="panel-trabajo" tabindex="-1" data-tab="trabajo">Cómo trabajo</button>
+      <button type="button" id="tab-herramientas" class="sm-tab" role="tab" aria-selected="false" aria-controls="panel-herramientas" tabindex="-1" data-tab="herramientas">Herramientas</button>
+    </div>
+
+    <div id="panel-quien" class="sm-panel" role="tabpanel" aria-labelledby="tab-quien">
+      <h2 class="letras">Hola, soy Jeremy</h2>
+      <p>Estudio Ingeniería en Computación en la UEES y trabajo como desarrollador independiente.</p>
+      <p>Construyo plataformas web, apps, juegos y videos animados con código, además de diseñar interfaces y automatizar controles.</p>
+      <p>Sigo un método práctico: pensar bien la estructura desde el inicio, comprobar cada avance y convertir lo repetitivo en herramientas.</p>
+      <ul class="sm-principios" aria-label="Principios de trabajo">
+        <li><span class="sm-estrella" aria-hidden="true">✦</span><span><strong>Prototipar antes de programar.</strong> Es mucho más rápido y barato corregir un boceto que reescribir un módulo entero.</span></li>
+        <li><span class="sm-estrella" aria-hidden="true">✦</span><span><strong>Medir en lugar de suponer.</strong> El avance se comprueba con métricas y datos reales para confirmar qué funciona y qué mejorar.</span></li>
+        <li><span class="sm-estrella" aria-hidden="true">✦</span><span><strong>Diseñar para que se entienda.</strong> Pensar cada interfaz desde quien la usa facilita que cualquier persona sepa cómo avanzar.</span></li>
+        <li><span class="sm-estrella" aria-hidden="true">✦</span><span><strong>Datos con fuente y alcance claro.</strong> Trabajar con información verificable y límites definidos evita malentendidos en el proyecto.</span></li>
+      </ul>
+      <a class="enlace" href="https://github.com/AlexGamerylo" target="_blank" rel="noopener">Ver mi GitHub</a>
+    </div>
+
+    <div id="panel-trabajo" class="sm-panel" role="tabpanel" aria-labelledby="tab-trabajo" hidden>
+      <h2 class="sm-titulo">Cómo trabajo</h2>
+      <div class="sm-fases" role="group" aria-label="Fases de trabajo">
+        <button type="button" class="fase-btn activa" data-fase="0" aria-pressed="true">
+          <span class="fase-luna" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="9.5"/>
+            </svg>
+          </span>
+          <span class="fase-num">01</span>
+          <span class="fase-nombre">Investigar y acotar</span>
+        </button>
+        <button type="button" class="fase-btn" data-fase="1" aria-pressed="false">
+          <span class="fase-luna" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="9.5" opacity=".32"/>
+              <path d="M14 4.5 A9.5 9.5 0 0 1 14 23.5 A5.2 9.5 0 0 0 14 4.5 Z" fill="currentColor" fill-opacity=".24"/>
+            </svg>
+          </span>
+          <span class="fase-num">02</span>
+          <span class="fase-nombre">Mostrar antes de programar</span>
+        </button>
+        <button type="button" class="fase-btn" data-fase="2" aria-pressed="false">
+          <span class="fase-luna" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="9.5" opacity=".32"/>
+              <path d="M14 4.5 A9.5 9.5 0 0 1 14 23.5 Z" fill="currentColor" fill-opacity=".28"/>
+            </svg>
+          </span>
+          <span class="fase-num">03</span>
+          <span class="fase-nombre">Construir con orden</span>
+        </button>
+        <button type="button" class="fase-btn" data-fase="3" aria-pressed="false">
+          <span class="fase-luna" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="9.5" fill="currentColor" fill-opacity=".3"/>
+            </svg>
+          </span>
+          <span class="fase-num">04</span>
+          <span class="fase-nombre">Medir y automatizar</span>
+        </button>
+      </div>
+      <div class="fase-detalle" aria-live="polite">
+        <p class="fase-detalle-titulo" id="fase-titulo">01 · Investigar y acotar</p>
+        <p class="fase-detalle-texto" id="fase-texto">Es una de las fases más importantes porque marca el rumbo del proyecto. Entender bien el problema y definir el alcance evita invertir tiempo en lo que no hace falta.</p>
+      </div>
+    </div>
+
+    <div id="panel-herramientas" class="sm-panel" role="tabpanel" aria-labelledby="tab-herramientas" hidden>
+      <h2 class="sm-titulo">Herramientas</h2>
+      <div id="sm-herramientas-grupos" class="sm-grupos"></div>
+      <div id="sm-evidencia" class="sm-evidencia" aria-live="polite">
+        <p class="sm-evidencia-texto" id="sm-evidencia-texto">Pasa, enfoca o toca una herramienta para ver dónde la usé.</p>
+        <button type="button" id="sm-ver-cielo" class="sm-ver-cielo" hidden>Ver en el cielo →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="texto t-universidad" data-escena="universidad">
+    <h2 class="letras">Proyectos universitarios</h2>
+    <p>Lo que hice en la carrera. Toca una estrella para ver cada proyecto.</p>
+  </section>
+
+  <section class="texto t-personales" data-escena="personales">
+    <h2 class="letras">Proyectos personales</h2>
+    <p>Lo que hice por mi cuenta o en hackatones.</p>
+  </section>
+
+  <section class="texto t-desarrollo" data-escena="desarrollo">
+    <h2 class="letras">En desarrollo</h2>
+    <p>Trabajos reales para clientes que siguen creciendo. Se muestran con capturas de prueba, sin código.</p>
+  </section>
+
+  <section class="texto t-cielo" data-escena="cielo">
+    <h2 class="letras">Gracias por mirar</h2>
+    <p>Toca una constelación para volver a ella, o haz clic en el cielo.</p>
+    <a class="enlace" href="https://github.com/AlexGamerylo" target="_blank" rel="noopener">github.com/AlexGamerylo</a>
+  </section>
+
+  <ol id="puntos" aria-label="Escenas"></ol>
+</div>
+
+<div id="vista-previa" role="tooltip" aria-hidden="true">
+  <div class="vp-imagen"></div>
+  <strong class="vp-titulo"></strong>
+  <span class="vp-materia"></span>
+  <span class="vp-accion">Clic para ver más</span>
+</div>
+<div id="luz" aria-hidden="true"></div>
+
+<dialog id="detalle" data-lenis-prevent>
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <img id="d-img" alt="">
+  <div id="d-icono" hidden></div>
+  <p id="d-grupo" class="meta"></p>
+  <h2 id="d-titulo"></h2>
+  <p id="d-desc"></p>
+  <p id="d-parte"></p>
+  <ul id="d-tec" class="chips"></ul>
+  <p id="d-equipo" class="meta"></p>
+  <a id="d-repo" class="boton-primario" target="_blank" rel="noopener">Ver repositorio</a>
+</dialog>
+
+<dialog id="lista" data-lenis-prevent>
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <h2>Sobre mí y proyectos</h2>
+  <div id="lista-cuerpo"></div>
+</dialog>
+
+<div id="pista"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="datos.js"></script>
+<script src="escena.js"></script>
+<script src="personaje.js"></script>
+<script src="sonido.js"></script>
+<script src="app.js"></script>
+<script src="cursor.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+ "caja": [
+  1360,
+  520,
+  2570,
+  1450
+ ],
+ "tam": [
+  1210,
+  930
+ ],
+ "poses": {
+  "base": {
+   "cuerpo": "base-cuerpo",
+   "cabeza": {
+    "archivo": "base-cabeza",
+    "pivote": [
+     895,
+     288
+    ]
+   },
+   "ojos": [
+    {
+     "x": 843,
+     "y": 120,
+     "piel": "#ce7754",
+     "rx": 9,
+     "ry": 14
+    },
+    {
+     "x": 890,
+     "y": 131,
+     "piel": "#cf7654",
+     "rx": 9,
+     "ry": 10
+    }
+   ]
+  },
+  "saludo": {
+   "cuerpo": "saludo-cuerpo",
+   "cabeza": {
+    "archivo": "saludo-cabeza",
+    "pivote": [
+     895,
+     292
+    ]
+   },
+   "antebrazo": {
+    "archivo": "saludo-antebrazo",
+    "pivote": [
+     660,
+     415
+    ]
+   },
+   "ojos": [
+    {
+     "x": 829,
+     "y": 165,
+     "piel": "#d07351",
+     "rx": 9,
+     "ry": 11
+    },
+    {
+     "x": 893,
+     "y": 156,
+     "piel": "#ce7552",
+     "rx": 9,
+     "ry": 11
+    }
+   ]
+  },
+  "senala": {
+   "cuerpo": "senala-cuerpo",
+   "cabeza": {
+    "archivo": "senala-cabeza",
+    "pivote": [
+     897,
+     295
+    ]
+   },
+   "brazo": {
+    "archivo": "senala-brazo",
+    "pivote": [
+     743,
+     302
+    ]
+   },
+   "ojos": [
+    {
+     "x": 829,
+     "y": 142,
+     "piel": "#d3724d",
+     "rx": 8,
+     "ry": 11
+    },
+    {
+     "x": 885,
+     "y": 150,
+     "piel": "#d27552",
+     "rx": 9,
+     "ry": 11
+    }
+   ]
+  },
+  "relajado": {
+   "cuerpo": "relajado-cuerpo",
+   "parpados": {
+    "archivo": "relajado-parpados",
+    "pivote": [
+     872,
+     148
+    ]
+   }
+  }
+ }
+}
