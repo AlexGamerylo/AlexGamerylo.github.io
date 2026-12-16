@@ -2,6 +2,8 @@
 
 Proyectos de la carrera organizados por periodo y materia. Cada proyecto tiene su propio repositorio con código, capturas y documentación.
 
+Sitio web: [alexgamerylo.github.io](https://alexgamerylo.github.io). Muestra los proyectos como estrellas de un cielo nocturno; también tiene una vista en lista.
+
 ## Materias
 
 | Periodo | Materia | Proyectos |
