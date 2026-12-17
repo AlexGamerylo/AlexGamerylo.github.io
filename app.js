@@ -410,7 +410,8 @@ const GRUPOS_HERRAMIENTAS = [
       { nombre: "SQLite", tec: "SQLite" },
       { nombre: "Android", tec: "Android" },
       { nombre: "Python", tec: "Python" },
-      { nombre: "Prolog", tec: "Prolog" }
+      { nombre: "Prolog", tec: "Prolog" },
+      { nombre: "AWS", desc: "Arquitectura en la nube e ingeniería de datos (AWS Academy, 2 certificados)." }
     ]
   },
   {
@@ -428,6 +429,27 @@ const GRUPOS_HERRAMIENTAS = [
       { nombre: "Automatización y QA", desc: "Creo scripts para revisar contraste, composición, SEO, audio y generar documentos." },
       { nombre: "Flujos con IA", desc: "Coordino agentes, reglas y controles para iterar rápido sin perder rigor." }
     ]
+  }
+];
+
+const CERTIFICADOS_INTRO = "Insignias obtenidas en AWS Academy en arquitectura en la nube e ingeniería de datos.";
+
+const CERTIFICADOS = [
+  {
+    curso: "Cloud Architecting",
+    oficial: "AWS Academy Graduate - Cloud Architecting - Training Badge",
+    emisor: "AWS Academy",
+    horas: "60 horas",
+    fecha: "8 de diciembre de 2026",
+    url: "https://www.credly.com/go/tkoPkSUz"
+  },
+  {
+    curso: "Data Engineering",
+    oficial: "AWS Academy Graduate - Data Engineering - Training Badge",
+    emisor: "AWS Academy",
+    horas: "40 horas",
+    fecha: "11 de diciembre de 2026",
+    url: "https://www.credly.com/go/AbJiqmqi"
   }
 ];
 
@@ -511,6 +533,14 @@ document.getElementById("ver-lista").addEventListener("click", () => {
     <div class="lista-tabla-wrap"><table><thead><tr><th>Proyecto</th><th>Tecnologías</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>
   </section>`;
 
+  const bloqueCertificados = `<section class="lista-seccion">
+    <h3>Certificados</h3>
+    <p>${CERTIFICADOS_INTRO}</p>
+    <ul class="lista-certificados">${CERTIFICADOS.map(c =>
+      `<li><strong>${c.curso}</strong> — ${c.emisor} · ${c.horas} · ${c.fecha} · <a href="${c.url}" target="_blank" rel="noopener" aria-label="Verificar en Credly: ${c.oficial}">Verificar en Credly ↗</a></li>`
+    ).join("")}</ul>
+  </section>`;
+
   const bloqueContacto = `<section class="lista-seccion lista-contacto">
     <h3>Contacto</h3>
     <p>Si tienes un proyecto, una idea o una oportunidad en camino, me encantará leerte.</p>
@@ -521,7 +551,7 @@ document.getElementById("ver-lista").addEventListener("click", () => {
   </section>`;
 
   const cuerpoLista = document.getElementById("lista-cuerpo");
-  cuerpoLista.innerHTML = bloqueQuien + bloqueTrabajo + bloqueHerramientas + bloqueProyectos + bloqueContacto;
+  cuerpoLista.innerHTML = bloqueQuien + bloqueTrabajo + bloqueHerramientas + bloqueProyectos + bloqueCertificados + bloqueContacto;
   const btnCopiarLista = cuerpoLista.querySelector("[data-copiar-correo]");
   const avisoLista = cuerpoLista.querySelector(".lista-aviso");
   if (btnCopiarLista && avisoLista) {
@@ -796,7 +826,7 @@ function revelarTitulo(seccion) {
     ? seccion.querySelector(".sm-panel:not([hidden])") || seccion
     : seccion;
   const letras = ambito.querySelectorAll(".letras .palabra span");
-  const cuerpo = ambito.querySelectorAll("p:not(.contacto-aviso):not(.cielo-pie), .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo, .senales");
+  const cuerpo = ambito.querySelectorAll("p:not(.contacto-aviso):not(.cielo-pie), .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo, .cert-tarjeta, .senales");
   gsap.killTweensOf(letras);
   gsap.killTweensOf(cuerpo);
   if (letras.length) {
@@ -1111,6 +1141,7 @@ actualizarEscena();
   const faseTexto = document.getElementById("fase-texto");
   const faseDetalle = seccion.querySelector(".fase-detalle");
   const contenedorGrupos = document.getElementById("sm-herramientas-grupos");
+  const contenedorCertificados = document.getElementById("sm-certificados");
   const evidenciaBox = document.getElementById("sm-evidencia");
   const evidenciaTexto = document.getElementById("sm-evidencia-texto");
   const botonCielo = document.getElementById("sm-ver-cielo");
@@ -1164,6 +1195,9 @@ actualizarEscena();
       if (!gesto) window.PERSONAJE.hacer("mirar");
     } else if (clave === "herramientas") {
       window.PERSONAJE.hacer("senalar");
+    } else if (clave === "certificados") {
+      const gesto = window.PERSONAJE.espontaneo("curioso");
+      if (!gesto) window.PERSONAJE.hacer("mirar");
     } else if (clave === "quien") {
       window.PERSONAJE.hacer(window.PERSONAJE.ocupado() ? "mirar" : "saludar");
     }
@@ -1183,7 +1217,7 @@ actualizarEscena();
 
     const panel = paneles[clave];
     if (panel) {
-      const hijos = panel.querySelectorAll("p, .enlace, .sm-principios li, .sm-grupo, .letras .palabra span");
+      const hijos = panel.querySelectorAll("p, .enlace, .sm-principios li, .sm-grupo, .cert-tarjeta, .letras .palabra span");
       gsap.killTweensOf(hijos);
       gsap.set(hijos, { opacity: 1, clearProps: "transform" });
     }
@@ -1294,6 +1328,28 @@ actualizarEscena();
       bloque.appendChild(listaChips);
       contenedorGrupos.appendChild(bloque);
     });
+  }
+
+  if (contenedorCertificados) {
+    contenedorCertificados.innerHTML = CERTIFICADOS.map((c, idx) => `
+      <article class="cert-tarjeta${idx % 2 ? " cert-tarjeta-alt" : ""}" title="${c.oficial}">
+        <span class="cert-astro" aria-hidden="true">
+          <svg class="cert-estrella" viewBox="-22 -22 44 44">
+            <path class="cert-rayos-diag" transform="rotate(45)" d="M0 -13L1.6 -1.6L13 0L1.6 1.6L0 13L-1.6 1.6L-13 0L-1.6 -1.6Z"/>
+            <path class="cert-rayos-cruz" d="M0 -20L2.5 -2.5L20 0L2.5 2.5L0 20L-2.5 2.5L-20 0L-2.5 -2.5Z"/>
+            <circle class="cert-nucleo" r="2.6"/>
+          </svg>
+        </span>
+        <div class="cert-cuerpo">
+          <h3 class="cert-nombre">${c.curso}</h3>
+          <p class="cert-meta">${c.emisor} · ${c.horas}</p>
+          <div class="cert-pie">
+            <span class="cert-fecha">${c.fecha}</span>
+            <a class="cert-enlace" href="${c.url}" target="_blank" rel="noopener" aria-label="Verificar en Credly: ${c.oficial}">Verificar en Credly ↗</a>
+          </div>
+        </div>
+      </article>
+    `).join("");
   }
 
   if (botonCielo) {

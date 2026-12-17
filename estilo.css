@@ -15,7 +15,7 @@ body { background: var(--noche); color: var(--texto); font-family: var(--fuente)
 ::selection { background: rgba(255, 233, 176, .3); }
 
 #pista { height: 820vh; }
-#escenario { position: fixed; inset: 0; overflow: hidden; background: var(--noche); }
+#escenario { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--noche); }
 #cielo-fondo { position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; user-select: none; will-change: transform; }
 #fondo, #mundo { position: absolute; inset: 0; width: 100%; height: 100%; }
 #fondo, #capa-nubes, #capa-montanas { pointer-events: none; }
@@ -88,7 +88,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--luz); outline-o
   text-shadow: 0 2px 18px rgba(4, 7, 26, .9); }
 /* El texto deja pasar el mouse a las estrellas de atrás; solo enlaces y botones lo reciben */
 .texto.visible { will-change: opacity; }
-.texto.visible :is(a, button, [role="tab"], [tabindex], input, select, textarea) { pointer-events: auto; }
+.texto.visible :is(a, button, [role="tab"], [tabindex], input, select, textarea, .cert-tarjeta) { pointer-events: auto; }
 .texto h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .95; font-weight: 200; letter-spacing: -.03em; margin: 0 0 1rem; }
 .texto h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; font-weight: 300; letter-spacing: -.02em; margin: 0 0 .75rem; }
 .texto p { color: var(--tenue); margin: 0 0 .7rem; }
@@ -98,7 +98,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--luz); outline-o
 .t-sobremi { top: clamp(4.75rem, 11vh, 6.2rem); left: 6vw; width: min(31rem, 42vw); max-width: min(31rem, 42vw); }
 .t-sobremi h2.letras { font-size: clamp(1.85rem, 3.2vw, 2.55rem); margin-bottom: .55rem; }
 .t-sobremi p { font-size: .95rem; line-height: 1.48; margin: 0 0 .5rem; }
-.sm-pestanas { display: flex; align-items: center; gap: 1.35rem; margin: 0 0 .95rem; border-bottom: 1px solid rgba(188, 211, 255, .16); }
+.sm-pestanas { display: flex; align-items: center; gap: clamp(.85rem, 1.3vw, 1.2rem); margin: 0 0 .95rem; border-bottom: 1px solid rgba(188, 211, 255, .16); }
 .sm-tab { position: relative; background: none; border: 0; padding: .2rem 0 .52rem; font: inherit; font-size: .92rem; font-weight: 400;
   color: var(--tenue); cursor: pointer; white-space: nowrap; transition: color .25s ease; }
 .sm-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 999px;
@@ -160,6 +160,45 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--luz); outline-o
   transition: background-color .2s ease, border-color .2s ease; }
 .sm-ver-cielo:hover { background: rgba(255, 233, 176, .2); border-color: var(--luz); }
 .sm-ver-cielo[hidden] { display: none; }
+
+.sm-cert-intro { margin: 0 0 .82rem !important; color: var(--tenue); }
+.sm-certificados { display: grid; gap: .68rem; }
+.cert-tarjeta { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .78rem;
+  padding: .78rem .95rem; border-radius: 14px; border: 1px solid rgba(188, 211, 255, .28);
+  background: radial-gradient(circle at 26px 32px, rgba(255, 233, 176, .14), rgba(10, 14, 36, .66) 64%);
+  backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(3, 6, 20, .42);
+  transition: border-color .28s ease, box-shadow .28s ease, transform .28s cubic-bezier(.22, 1, .36, 1); }
+.cert-tarjeta-alt { background: radial-gradient(circle at 26px 32px, rgba(188, 211, 255, .15), rgba(10, 14, 36, .66) 64%); }
+.cert-tarjeta:hover, .cert-tarjeta:focus-within { border-color: rgba(255, 233, 176, .74);
+  box-shadow: 0 0 22px rgba(255, 233, 176, .2), inset 0 0 14px rgba(255, 233, 176, .08);
+  transform: translateY(-2px); }
+.cert-astro { position: relative; width: 34px; height: 34px; margin-top: .08rem; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--luz); }
+.cert-tarjeta-alt .cert-astro { color: var(--linea); }
+.cert-tarjeta:hover .cert-astro, .cert-tarjeta:focus-within .cert-astro { color: var(--luz); }
+.cert-astro::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 233, 176, .34) 0%, rgba(255, 233, 176, .1) 46%, rgba(255, 233, 176, 0) 74%);
+  opacity: .55; transform: scale(.88); transition: opacity .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.cert-tarjeta-alt .cert-astro::before {
+  background: radial-gradient(circle, rgba(188, 211, 255, .32) 0%, rgba(188, 211, 255, .1) 46%, rgba(188, 211, 255, 0) 74%); }
+.cert-tarjeta:hover .cert-astro::before, .cert-tarjeta:focus-within .cert-astro::before { opacity: 1; transform: scale(1.12); }
+.cert-estrella { position: relative; z-index: 1; width: 34px; height: 34px; overflow: visible;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.cert-rayos-cruz { fill: currentColor; opacity: .76; transition: opacity .28s ease; }
+.cert-rayos-diag { fill: currentColor; opacity: .34; transition: opacity .28s ease; }
+.cert-nucleo { fill: var(--estrella); }
+.cert-tarjeta:hover .cert-estrella, .cert-tarjeta:focus-within .cert-estrella { transform: scale(1.12) rotate(12deg); }
+.cert-tarjeta:hover .cert-rayos-cruz, .cert-tarjeta:focus-within .cert-rayos-cruz { opacity: 1; }
+.cert-cuerpo { min-width: 0; display: grid; gap: .18rem; }
+.cert-nombre { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.25; color: var(--texto);
+  transition: color .25s ease; }
+.cert-tarjeta:hover .cert-nombre, .cert-tarjeta:focus-within .cert-nombre { color: var(--luz); }
+.cert-meta { font-size: .84rem !important; line-height: 1.35 !important; color: var(--tenue) !important; margin: 0 !important; }
+.cert-pie { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; margin-top: .22rem; }
+.cert-fecha { font-size: .8rem; color: var(--tenue); }
+.cert-enlace { font-size: .83rem; font-weight: 500; color: var(--luz); text-decoration: underline; text-underline-offset: 3px;
+  white-space: nowrap; transition: opacity .2s ease; }
+.cert-enlace:hover, .cert-enlace:focus-visible { opacity: .88; }
 
 .t-universidad { top: 13vh; left: 7vw; }
 .t-personales { bottom: 13vh; left: 8vw; }
@@ -274,9 +313,9 @@ dialog h2 { margin: .3rem 0 .5rem; font-weight: 300; font-size: 1.9rem; line-hei
 .lista-seccion h3 { font-size: 1.12rem; font-weight: 400; color: var(--luz); margin: 0 0 .55rem; }
 .lista-seccion h4 { font-size: .78rem; font-weight: 500; color: var(--tenue); margin: .7rem 0 .35rem; }
 .lista-seccion p { color: var(--tenue); margin: 0 0 .48rem; font-size: .94rem; }
-.lista-principios, .lista-fases, .lista-herramientas { list-style: none; padding: 0; margin: .45rem 0 .65rem; display: grid; gap: .42rem; }
-.lista-principios li, .lista-fases li, .lista-herramientas li { font-size: .9rem; color: var(--tenue); line-height: 1.45; }
-.lista-principios strong, .lista-fases strong, .lista-herramientas strong { color: var(--texto); font-weight: 500; }
+.lista-principios, .lista-fases, .lista-herramientas, .lista-certificados { list-style: none; padding: 0; margin: .45rem 0 .65rem; display: grid; gap: .42rem; }
+.lista-principios li, .lista-fases li, .lista-herramientas li, .lista-certificados li { font-size: .9rem; color: var(--tenue); line-height: 1.45; }
+.lista-principios strong, .lista-fases strong, .lista-herramientas strong, .lista-certificados strong { color: var(--texto); font-weight: 500; }
 .lista-tabla-wrap { overflow-x: auto; }
 #lista table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 #lista th, #lista td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
@@ -346,8 +385,12 @@ dialog h2 { margin: .3rem 0 .5rem; font-weight: 300; font-size: 1.9rem; line-hei
 .sin-movimiento .estrella.destacada .halo { transform: scale(1.9); }
 .sin-movimiento .estrella.destacada .rayos-wrap { transform: scale(1.38); }
 .sin-movimiento .sm-tab::after, .sin-movimiento .fase-luna, .sin-movimiento .fase-luna::before,
+.sin-movimiento .cert-tarjeta, .sin-movimiento .cert-astro::before, .sin-movimiento .cert-estrella,
 .sin-movimiento .senal, .sin-movimiento .senal-astro::before, .sin-movimiento .senal-estrella,
 .sin-movimiento .contacto-aviso { transition: none; }
+.sin-movimiento .cert-tarjeta:hover, .sin-movimiento .cert-tarjeta:focus-within,
+.sin-movimiento .cert-tarjeta:hover .cert-astro::before, .sin-movimiento .cert-tarjeta:focus-within .cert-astro::before,
+.sin-movimiento .cert-tarjeta:hover .cert-estrella, .sin-movimiento .cert-tarjeta:focus-within .cert-estrella,
 .sin-movimiento .senal:hover, .sin-movimiento .senal:focus-visible,
 .sin-movimiento .senal:hover .senal-astro::before, .sin-movimiento .senal:focus-visible .senal-astro::before,
 .sin-movimiento .senal.copiado .senal-astro::before,
@@ -381,8 +424,8 @@ dialog h2 { margin: .3rem 0 .5rem; font-weight: 300; font-size: 1.9rem; line-hei
   .t-inicio h1 { font-size: clamp(2.35rem, 11vw, 3.2rem); margin-bottom: .65rem; }
   .t-inicio p { font-size: .95rem; margin-bottom: .45rem; }
   .t-sobremi { top: 4rem; bottom: auto; width: auto; max-width: none; }
-  .sm-pestanas { gap: .9rem; margin-bottom: .62rem; }
-  .sm-tab { font-size: .86rem; padding: .2rem 0 .45rem; }
+  .sm-pestanas { flex-wrap: wrap; gap: .25rem clamp(.45rem, 2.2vw, .9rem); margin-bottom: .62rem; }
+  .sm-tab { font-size: clamp(.74rem, 3.2vw, .86rem); padding: .2rem 0 .42rem; }
   .t-sobremi h2.letras { font-size: 1.55rem; margin-bottom: .35rem; }
   .sm-titulo { font-size: 1.18rem; margin-bottom: .38rem; }
   .t-sobremi p { font-size: .84rem; line-height: 1.38; margin-bottom: .36rem; }
@@ -405,6 +448,16 @@ dialog h2 { margin: .3rem 0 .5rem; font-weight: 300; font-size: 1.9rem; line-hei
   .sm-evidencia { min-height: 2.9rem; padding-left: .65rem; gap: .3rem .5rem; }
   .sm-evidencia-texto { font-size: .8rem !important; line-height: 1.36 !important; }
   .sm-ver-cielo { font-size: .76rem; padding: .17rem .6rem; }
+  .sm-cert-intro { margin-bottom: .55rem !important; }
+  .sm-certificados { gap: .5rem; }
+  .cert-tarjeta { gap: .62rem; padding: .62rem .75rem; border-radius: 12px; }
+  .cert-astro { width: 28px; height: 28px; }
+  .cert-estrella { width: 28px; height: 28px; }
+  .cert-nombre { font-size: .9rem; }
+  .cert-meta { font-size: .76rem !important; }
+  .cert-pie { gap: .2rem .55rem; margin-top: .16rem; }
+  .cert-fecha { font-size: .74rem; }
+  .cert-enlace { font-size: .76rem; }
   #lista { padding: 1.15rem; }
   #lista table { font-size: .84rem; }
   #lista th, #lista td { padding: .42rem .35rem; }
