@@ -442,7 +442,40 @@ function textoEvidencia(item) {
   return item.desc || "";
 }
 
-/* ---------- Vista de lista (incluye Sobre mí completo + proyectos sin animaciones) ---------- */
+/* ---------- Contacto: correo armado por partes y utilidades de copiado ---------- */
+const CONTACTO = (() => {
+  const usuario = ["jeremy", "llerena", "05"].join("");
+  const dominio = ["gmail", "com"].join(".");
+  return {
+    correo: `${usuario}${String.fromCharCode(64)}${dominio}`,
+    linkedin: "https://www.linkedin.com/in/jeremy-llerena-251754263/"
+  };
+})();
+
+async function copiarTexto(texto) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (_) {}
+  }
+  try {
+    const aux = document.createElement("textarea");
+    aux.value = texto;
+    aux.setAttribute("readonly", "");
+    aux.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(aux);
+    aux.focus({ preventScroll: true });
+    aux.select();
+    const ok = document.execCommand("copy");
+    aux.remove();
+    return !!ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+/* ---------- Vista de lista (incluye Sobre mí completo, proyectos y contacto sin animaciones) ---------- */
 document.getElementById("ver-lista").addEventListener("click", () => {
   cerrarMenuMovil();
   const bloqueQuien = `<section class="lista-seccion">
@@ -478,7 +511,25 @@ document.getElementById("ver-lista").addEventListener("click", () => {
     <div class="lista-tabla-wrap"><table><thead><tr><th>Proyecto</th><th>Tecnologías</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>
   </section>`;
 
-  document.getElementById("lista-cuerpo").innerHTML = bloqueQuien + bloqueTrabajo + bloqueHerramientas + bloqueProyectos;
+  const bloqueContacto = `<section class="lista-seccion lista-contacto">
+    <h3>Contacto</h3>
+    <p>Si tienes un proyecto, una idea o una oportunidad en camino, me encantará leerte.</p>
+    <ul class="lista-contacto-canales">
+      <li><strong>Correo:</strong> <a href="mailto:${CONTACTO.correo}">${CONTACTO.correo}</a> <button type="button" class="lista-copiar" data-copiar-correo aria-label="Copiar dirección de correo al portapapeles">Copiar</button> <span class="lista-aviso" role="status" aria-live="polite"></span></li>
+      <li><strong>LinkedIn:</strong> <a href="${CONTACTO.linkedin}" target="_blank" rel="noopener">linkedin.com/in/jeremy-llerena-251754263</a></li>
+    </ul>
+  </section>`;
+
+  const cuerpoLista = document.getElementById("lista-cuerpo");
+  cuerpoLista.innerHTML = bloqueQuien + bloqueTrabajo + bloqueHerramientas + bloqueProyectos + bloqueContacto;
+  const btnCopiarLista = cuerpoLista.querySelector("[data-copiar-correo]");
+  const avisoLista = cuerpoLista.querySelector(".lista-aviso");
+  if (btnCopiarLista && avisoLista) {
+    btnCopiarLista.addEventListener("click", async () => {
+      const ok = await copiarTexto(CONTACTO.correo);
+      avisoLista.textContent = ok ? "Correo copiado ✦" : `Cópialo a mano: ${CONTACTO.correo}`;
+    });
+  }
   lenis && lenis.stop();
   abrirModal(lista);
 });
@@ -745,7 +796,7 @@ function revelarTitulo(seccion) {
     ? seccion.querySelector(".sm-panel:not([hidden])") || seccion
     : seccion;
   const letras = ambito.querySelectorAll(".letras .palabra span");
-  const cuerpo = ambito.querySelectorAll("p, .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo");
+  const cuerpo = ambito.querySelectorAll("p:not(.contacto-aviso):not(.cielo-pie), .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo, .senales");
   gsap.killTweensOf(letras);
   gsap.killTweensOf(cuerpo);
   if (letras.length) {
@@ -1256,6 +1307,72 @@ actualizarEscena();
   }
 
   activarFase(0, false);
+})();
+
+/* ---------- Escena «Todo el cielo»: señales de contacto, copiado y detalle vivo ---------- */
+(() => {
+  const seccion = document.querySelector(".t-cielo");
+  if (!seccion) return;
+
+  const btnCorreo = document.getElementById("contacto-correo");
+  const enlaceMailto = document.getElementById("contacto-mailto");
+  const aviso = document.getElementById("contacto-aviso");
+  const senales = [...seccion.querySelectorAll(".senal")];
+
+  if (enlaceMailto) enlaceMailto.href = `mailto:${CONTACTO.correo}`;
+
+  let timerAviso = null;
+  let timerCopiado = null;
+  let ultimaFugazSenal = 0;
+
+  function reaccionarSenal() {
+    if (reducido || escenaActual !== "cielo" || haciendoZoom || dlg.open || lista.open) return;
+    window.PERSONAJE && window.PERSONAJE.saludar();
+    const ahora = performance.now();
+    if (ahora - ultimaFugazSenal > 2200 && window.ESCENA) {
+      ultimaFugazSenal = ahora;
+      const vb = svg.viewBox.baseVal;
+      const fx = vb.x + vb.width * (0.58 + Math.random() * 0.24);
+      const fy = vb.y + vb.height * (0.14 + Math.random() * 0.16);
+      ESCENA.lanzarFugaz(fx, fy, vb.width * 0.3);
+      const p0 = panMundo(fx);
+      sonar("fugaz", { pan: p0, panFin: p0 - 0.56, nivel: 0.62 });
+    }
+  }
+
+  senales.forEach(el => {
+    el.addEventListener("pointerenter", ev => {
+      if (ev.pointerType !== "touch") reaccionarSenal();
+    });
+    el.addEventListener("focus", reaccionarSenal);
+  });
+
+  if (btnCorreo && aviso) {
+    btnCorreo.addEventListener("click", async ev => {
+      ev.stopPropagation();
+      clearTimeout(timerAviso);
+      clearTimeout(timerCopiado);
+      aviso.textContent = "";
+      const ok = await copiarTexto(CONTACTO.correo);
+      if (ok) {
+        aviso.textContent = "Correo copiado ✦";
+        aviso.classList.remove("manual");
+        aviso.classList.add("visible");
+        btnCorreo.classList.add("copiado");
+        sonar("estrella", { nota: 4, pan: panCliente(ev.clientX || anchoVentana * 0.25) });
+        reaccionarSenal();
+        timerCopiado = setTimeout(() => btnCorreo.classList.remove("copiado"), 2600);
+        timerAviso = setTimeout(() => {
+          aviso.classList.remove("visible");
+          aviso.textContent = "";
+        }, 4500);
+      } else {
+        btnCorreo.classList.remove("copiado");
+        aviso.textContent = `Cópialo a mano: ${CONTACTO.correo}`;
+        aviso.classList.add("visible", "manual");
+      }
+    });
+  }
 })();
 
 /* ---------- Comportamiento espontáneo tranquilo tras 15–25 s sin actividad ---------- */

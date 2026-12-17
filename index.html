@@ -108,12 +108,14 @@
     <button type="button" data-ir="universidad">Universidad</button>
     <button type="button" data-ir="personales">Personales</button>
     <button type="button" data-ir="desarrollo">En desarrollo</button>
+    <button type="button" data-ir="cielo">Contacto</button>
   </nav>
   <button type="button" id="boton-menu" class="boton solo-movil" aria-expanded="false" aria-controls="menu-acciones" aria-label="Menú" title="Menú">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     <span>Menú</span>
   </button>
   <div class="acciones" id="menu-acciones">
+    <button type="button" class="boton solo-movil" data-ir="cielo">Contacto</button>
     <button type="button" id="sonido" class="boton" aria-pressed="false">Sonido</button>
     <button type="button" id="movimiento" class="boton" hidden></button>
     <button type="button" id="ver-lista" class="boton">Ver como lista</button>
@@ -414,9 +416,49 @@
   </section>
 
   <section class="texto t-cielo" data-escena="cielo">
-    <h2 class="letras">Gracias por mirar</h2>
-    <p>Toca una constelación para volver a ella, o haz clic en el cielo.</p>
-    <a class="enlace" href="https://github.com/AlexGamerylo" target="_blank" rel="noopener">github.com/AlexGamerylo</a>
+    <h2 class="letras">¿Hablamos?</h2>
+    <p class="cielo-invita">Si tienes un proyecto, una idea o una oportunidad en camino, me encantará leerte.</p>
+    <p class="cielo-pista">Toca una constelación para volver a ella, o haz clic en el cielo.</p>
+    <div class="senales" role="group" aria-label="Canales de contacto">
+      <div class="senal-correo-wrap">
+        <button type="button" id="contacto-correo" class="senal senal-correo" aria-label="Copiar dirección de correo al portapapeles">
+          <span class="senal-astro" aria-hidden="true">
+            <svg class="senal-estrella" viewBox="-22 -22 44 44">
+              <path class="senal-rayos-diag" transform="rotate(45)" d="M0 -13L1.6 -1.6L13 0L1.6 1.6L0 13L-1.6 1.6L-13 0L-1.6 -1.6Z"/>
+              <path class="senal-rayos-cruz" d="M0 -20L2.5 -2.5L20 0L2.5 2.5L0 20L-2.5 2.5L-20 0L-2.5 -2.5Z"/>
+            </svg>
+            <svg class="senal-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+          </span>
+          <span class="senal-etiqueta">
+            <span class="senal-titulo">Correo</span>
+            <span class="senal-sub">Copiar</span>
+          </span>
+        </button>
+        <a id="contacto-mailto" class="senal-aux" href="#" aria-label="Abrir correo en tu aplicación">abrir en mi correo</a>
+      </div>
+      <a id="contacto-linkedin" class="senal senal-linkedin" href="https://www.linkedin.com/in/jeremy-llerena-251754263/" target="_blank" rel="noopener" aria-label="Abrir perfil de LinkedIn en una pestaña nueva">
+        <span class="senal-astro" aria-hidden="true">
+          <svg class="senal-estrella" viewBox="-22 -22 44 44">
+            <path class="senal-rayos-diag" transform="rotate(45)" d="M0 -13L1.6 -1.6L13 0L1.6 1.6L0 13L-1.6 1.6L-13 0L-1.6 -1.6Z"/>
+            <path class="senal-rayos-cruz" d="M0 -20L2.5 -2.5L20 0L2.5 2.5L0 20L-2.5 2.5L-20 0L-2.5 -2.5Z"/>
+          </svg>
+          <svg class="senal-icono" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6.2" cy="6.5" r="1.65"/>
+            <rect x="4.7" y="10" width="3" height="9" rx="0.6"/>
+            <path d="M11 10L13.8 10L13.8 11.3C14.4 10.35 15.4 9.75 16.75 9.75C19.15 9.75 20.5 11.35 20.5 14.3L20.5 19L17.5 19L17.5 14.7C17.5 13.3 16.95 12.45 15.75 12.45C14.6 12.45 14 13.25 14 14.6L14 19L11 19Z"/>
+          </svg>
+        </span>
+        <span class="senal-etiqueta">
+          <span class="senal-titulo">LinkedIn</span>
+          <span class="senal-sub">Ver perfil</span>
+        </span>
+      </a>
+    </div>
+    <p id="contacto-aviso" class="contacto-aviso" role="status" aria-live="polite"></p>
+    <p class="cielo-pie"><a class="enlace" href="https://github.com/AlexGamerylo" target="_blank" rel="noopener">github.com/AlexGamerylo</a></p>
   </section>
 
   <ol id="puntos" aria-label="Escenas"></ol>
