@@ -33,6 +33,7 @@
   let pendiente = null;
   let hacerInterno = null;
   let espontaneoInterno = null;
+  let saludarInterno = null;
   let ocupadoInterno = () => false;
 
   const precargar = ruta => new Promise(resolve => {
@@ -198,6 +199,7 @@
 
     /* ---------- Acciones ---------- */
     let accion = null;
+    let accionNombre = "";
 
     function prepararBase(tl) {
       if (actual === "base") return;
@@ -276,12 +278,14 @@
         p.capa.setAttribute("opacity", n === actual ? 1 : 0);
         gsap.set(p.capa, { y: 0 });
       }
+      accionNombre = nombre;
       accion = acciones[nombre]();
       return accion;
     }
 
     function espontaneo(tipo) {
       if (!conMovimiento || actual !== "base" || (accion && accion.isActive())) return null;
+      accionNombre = "";
       const tl = gsap.timeline();
       if (tipo === "fugaz") {
         tl.to(e, { cab: -2.4, duration: 0.85, ease: "power2.out" })
@@ -305,6 +309,10 @@
     armado = true;
     hacerInterno = hacer;
     espontaneoInterno = espontaneo;
+    saludarInterno = () => {
+      if (!conMovimiento || (accionNombre === "saludar" && accion && accion.isActive())) return null;
+      return hacer("saludar");
+    };
     ocupadoInterno = () => actual === "relajado" || !!(accion && accion.isActive());
 
     if (pendiente) {
@@ -326,6 +334,9 @@
     },
     espontaneo(tipo) {
       return armado && espontaneoInterno ? espontaneoInterno(tipo) : null;
+    },
+    saludar() {
+      return armado && saludarInterno ? saludarInterno() : null;
     },
     ocupado() {
       return ocupadoInterno();
