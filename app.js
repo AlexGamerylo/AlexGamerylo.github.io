@@ -52,7 +52,9 @@ if (botonMenu && barra) {
 /* ---------- Movimiento reducido: el sistema decide, el botón permite cambiarlo ---------- */
 const sistemaReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const reducido = sistemaReduce && localStorage.getItem("animaciones") !== "si";
+const liviano = matchMedia("(pointer: coarse)").matches || innerWidth <= 760;
 document.documentElement.classList.toggle("sin-movimiento", reducido);
+document.documentElement.classList.toggle("liviano", liviano);
 const botonMov = document.getElementById("movimiento");
 if (sistemaReduce) {
   botonMov.hidden = false;
@@ -618,7 +620,7 @@ const fondo = (() => {
   };
   let spritesHalo = {};
   let listaEstrellas = [], destellos = [], dx = 0, camY = 2030, dpr = 1;
-  let ultimoDibujo = 0, ultimoCamY = -1, ultimoDx = -1;
+  let ultimoDibujo = 0, ultimoCamY = -1, ultimoDx = -1, cuadroCanvas = 0;
 
   function semilla(n) {
     return () => {
@@ -650,12 +652,14 @@ const fondo = (() => {
   }
 
   function crear() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, liviano ? 1.5 : 2);
     c.width = Math.round(anchoVentana * dpr);
     c.height = Math.round(altoVentana * dpr);
     crearSpritesHalo();
     const rand = semilla(29);
-    const total = Math.min(640, Math.max(180, Math.round(anchoVentana * altoVentana / 1550)));
+    const total = liviano
+      ? Math.min(170, Math.max(90, Math.round(anchoVentana * altoVentana / 2600)))
+      : Math.min(640, Math.max(180, Math.round(anchoVentana * altoVentana / 1550)));
     listaEstrellas = Array.from({ length: total }, () => {
       const mag = rand();
       const brillante = mag > 0.89;
@@ -687,8 +691,8 @@ const fondo = (() => {
       };
     });
 
-    /* 14 estrellas con rayos de difracción finos de 4 puntas que titilan despacio */
-    const nDestellos = 14;
+    /* Estrellas con rayos de difracción finos de 4 puntas que titilan despacio */
+    const nDestellos = liviano ? 6 : 14;
     destellos = Array.from({ length: nDestellos }, (_, i) => {
       const grande = i % 4 === 0;
       const color = rand() > 0.34 ? "#eef2ff" : (rand() > 0.35 ? "#fff4dc" : "#d8e6ff");
@@ -722,8 +726,12 @@ const fondo = (() => {
 
   function dibujar(t, forzar = false) {
     if (document.hidden && !forzar) return;
+    if (liviano && !forzar) {
+      cuadroCanvas = (cuadroCanvas + 1) & 1;
+      if (cuadroCanvas) return;
+    }
     const movio = Math.abs(camY - ultimoCamY) > 0.25 || Math.abs(dx - ultimoDx) > 0.08;
-    if (!forzar && !movio && t - ultimoDibujo < 33) return;
+    if (!forzar && !movio && t - ultimoDibujo < (liviano ? 30 : 33)) return;
     ultimoDibujo = t;
     ultimoCamY = camY;
     ultimoDx = dx;
@@ -826,7 +834,7 @@ function revelarTitulo(seccion) {
     ? seccion.querySelector(".sm-panel:not([hidden])") || seccion
     : seccion;
   const letras = ambito.querySelectorAll(".letras .palabra span");
-  const cuerpo = ambito.querySelectorAll("p:not(.contacto-aviso):not(.cielo-pie), .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo, .cert-tarjeta, .senales");
+  const cuerpo = ambito.querySelectorAll("p:not(.contacto-aviso):not(.cielo-pie):not([hidden]), .chips, .enlace, .sm-principios li, .fase-btn, .sm-grupo, .cert-tarjeta, .senales");
   gsap.killTweensOf(letras);
   gsap.killTweensOf(cuerpo);
   if (letras.length) {
@@ -886,7 +894,7 @@ ScrollTrigger.addEventListener("refreshInit", () => {
 
 const st = ScrollTrigger.create({
   animation: tl, trigger: "#pista", start: "top top", end: "bottom bottom",
-  invalidateOnRefresh: true, scrub: reducido ? 0.45 : 0.9
+  invalidateOnRefresh: true, scrub: reducido ? 0.45 : (liviano ? 0.65 : 0.9)
 });
 tl.eventCallback("onUpdate", () => {
   const cy = svg.viewBox.baseVal.y + svg.viewBox.baseVal.height / 2;
@@ -908,9 +916,18 @@ let finNavegacion = null;
 /* Curva seno: arranca y frena con suavidad y su velocidad máxima es la mitad que la cúbica,
    así el cambio de escena no se siente como un salto */
 const suaveEntradaSalida = t => -(Math.cos(Math.PI * t) - 1) / 2;
+const pistaInicio = document.getElementById("pista-inicio");
+let pistaOculta = false;
+function ocultarPistaInicio() {
+  if (pistaOculta || !pistaInicio) return;
+  pistaOculta = true;
+  pistaInicio.hidden = true;
+}
+
 function ir(id, alTerminar) {
+  if (id && id !== "inicio") ocultarPistaInicio();
   const destino = posicionDe(id);
-  const duracion = reducido ? 1.3 : 2.3;
+  const duracion = reducido ? 1.3 : (liviano ? 1.6 : 2.3);
   clearTimeout(finNavegacion);
   let hecho = false;
   const terminar = () => {
@@ -1035,16 +1052,56 @@ const acomodar = () => {
 };
 if (lenis) lenis.on("scroll", acomodar); else addEventListener("scroll", acomodar, { passive: true });
 
+const NOMBRES_ESCENA = {
+  inicio: "Inicio",
+  sobremi: "Sobre mí",
+  universidad: "Proyectos universitarios",
+  personales: "Proyectos personales",
+  desarrollo: "En desarrollo",
+  cielo: "Contacto"
+};
+
 const puntos = document.getElementById("puntos");
 ESCENAS.forEach(esc => {
   const li = document.createElement("li");
-  const nombre = {
-    inicio: "Inicio", sobremi: "Sobre mí", universidad: "Proyectos universitarios",
-    personales: "Proyectos personales", desarrollo: "En desarrollo", cielo: "Todo el cielo"
-  }[esc.id];
-  li.innerHTML = `<button type="button" data-ir="${esc.id}" aria-label="${nombre}" title="${nombre}"></button>`;
+  const nombre = NOMBRES_ESCENA[esc.id];
+  li.dataset.escena = esc.id;
+  li.innerHTML = `<button type="button" data-ir="${esc.id}" aria-label="${nombre}"></button><span class="punto-rotulo" aria-hidden="true">${nombre}</span>`;
   puntos.appendChild(li);
 });
+let timerRotuloPunto = null;
+function mostrarRotuloPunto(id) {
+  if (!puntos) return;
+  clearTimeout(timerRotuloPunto);
+  puntos.querySelectorAll("li").forEach(li => {
+    li.classList.toggle("mostrar-rotulo", li.dataset.escena === id);
+  });
+  timerRotuloPunto = setTimeout(() => {
+    puntos.querySelectorAll("li.mostrar-rotulo").forEach(li => li.classList.remove("mostrar-rotulo"));
+    timerRotuloPunto = null;
+  }, 1500);
+}
+
+const btnSiguiente = document.getElementById("btn-siguiente");
+function actualizarSiguiente(id) {
+  if (!btnSiguiente) return;
+  const idx = ORDEN.indexOf(id);
+  const sig = idx >= 0 && idx < ORDEN.length - 1 ? ORDEN[idx + 1] : null;
+  if (!sig) {
+    btnSiguiente.hidden = true;
+    return;
+  }
+  btnSiguiente.textContent = `Siguiente: ${NOMBRES_ESCENA[sig]} ↓`;
+  btnSiguiente.hidden = false;
+}
+if (btnSiguiente) {
+  btnSiguiente.addEventListener("click", ev => {
+    ev.stopPropagation();
+    cerrarMenuMovil();
+    paginar(1);
+  });
+}
+
 document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", e => {
   e.preventDefault(); e.stopPropagation(); cerrarMenuMovil(); ir(b.dataset.ir);
 }));
@@ -1111,6 +1168,7 @@ function actualizarEscena() {
   if (id === "inicio" || id === "sobremi") senaloSalida = false;
   document.querySelectorAll("[data-ir]").forEach(b => b.classList.toggle("activa", b.dataset.ir === id));
   Object.entries(textos).forEach(([k, el]) => el.classList.toggle("visible", k === id));
+  actualizarSiguiente(id);
 
   if (primeraCarga) {
     primeraCarga = false;
@@ -1120,6 +1178,8 @@ function actualizarEscena() {
     else ultimaEscenaAccion = "inicio";
     return;
   }
+  if (id !== "inicio") ocultarPistaInicio();
+  mostrarRotuloPunto(id);
   if (!navegandoHacia || navegandoHacia === id) {
     revelarTitulo(textos[id]);
     aplicarAccionPersonaje(id);
@@ -1494,6 +1554,7 @@ addEventListener("pointerdown", e => {
 }, { passive: true });
 
 addEventListener("pointermove", e => {
+  if (liviano) return;
   raton.x = e.clientX / anchoVentana * 2 - 1;
   raton.y = e.clientY / altoVentana * 2 - 1;
   raton.cx = e.clientX;
@@ -1539,37 +1600,54 @@ function encender() {
   }
 }
 
-let ultimoVbX = NaN, ultimoVbY = NaN, ultimoVbW = NaN;
+let ultimoVbX = NaN, ultimoVbY = NaN, ultimoVbW = NaN, ultimoVbH = NaN;
 function cuadro(t) {
   if (!document.hidden) {
     const vb = svg.viewBox.baseVal;
-    const s = vb.width / 1600;
-    const cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2;
-    raton.sx += (raton.x - raton.sx) * 0.055;
-    raton.sy += (raton.y - raton.sy) * 0.055;
+    const vbCambio = vb.x !== ultimoVbX || vb.y !== ultimoVbY || vb.width !== ultimoVbW || vb.height !== ultimoVbH;
+    ultimoVbX = vb.x; ultimoVbY = vb.y; ultimoVbW = vb.width; ultimoVbH = vb.height;
 
-    cieloTx = -raton.sx * 12 * s;
-    cieloTy = -raton.sy * 8 * s;
+    if (liviano) {
+      if (vbCambio) {
+        const cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2;
+        capaLejana.setAttribute("transform", `translate(0 ${((cy - 2030) * 0.15).toFixed(2)})`);
+        if (capaNubes) {
+          capaNubes.setAttribute("transform", `translate(${((cx - 800) * 0.08).toFixed(2)} ${((cy - 2030) * 0.13).toFixed(2)})`);
+        }
+        if (capaMontanas) {
+          capaMontanas.setAttribute("transform", `translate(${((cx - 800) * 0.12).toFixed(2)} ${((cy - 2030) * 0.10).toFixed(2)})`);
+        }
+        cieloFondo.actualizar(cy, 0, 0);
+        fondo.desplazar(0, cy);
+      }
+      fondo.dibujar(t);
+    } else {
+      const s = vb.width / 1600;
+      const cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2;
+      raton.sx += (raton.x - raton.sx) * 0.055;
+      raton.sy += (raton.y - raton.sy) * 0.055;
 
-    capaLejana.setAttribute("transform", `translate(${(-raton.sx * 6 * s).toFixed(2)} ${((cy - 2030) * 0.15 - raton.sy * 4 * s).toFixed(2)})`);
-    if (capaNubes) {
-      capaNubes.setAttribute("transform", `translate(${((cx - 800) * 0.08 - raton.sx * 9 * s).toFixed(2)} ${((cy - 2030) * 0.13 - raton.sy * 5 * s).toFixed(2)})`);
-    }
-    capaCielo.setAttribute("transform", `translate(${cieloTx.toFixed(2)} ${cieloTy.toFixed(2)})`);
-    if (capaMontanas) {
-      capaMontanas.setAttribute("transform", `translate(${((cx - 800) * 0.12 - raton.sx * 13 * s).toFixed(2)} ${((cy - 2030) * 0.10 - raton.sy * 6.5 * s).toFixed(2)})`);
-    }
-    capaSuelo.setAttribute("transform", `translate(${(-raton.sx * 22 * s).toFixed(2)} ${(-raton.sy * 10 * s).toFixed(2)})`);
+      cieloTx = -raton.sx * 12 * s;
+      cieloTy = -raton.sy * 8 * s;
 
-    cieloFondo.actualizar(cy, raton.sx, raton.sy);
-    fondo.desplazar(raton.sx * 14, cy);
-    fondo.dibujar(t);
+      capaLejana.setAttribute("transform", `translate(${(-raton.sx * 6 * s).toFixed(2)} ${((cy - 2030) * 0.15 - raton.sy * 4 * s).toFixed(2)})`);
+      if (capaNubes) {
+        capaNubes.setAttribute("transform", `translate(${((cx - 800) * 0.08 - raton.sx * 9 * s).toFixed(2)} ${((cy - 2030) * 0.13 - raton.sy * 5 * s).toFixed(2)})`);
+      }
+      capaCielo.setAttribute("transform", `translate(${cieloTx.toFixed(2)} ${cieloTy.toFixed(2)})`);
+      if (capaMontanas) {
+        capaMontanas.setAttribute("transform", `translate(${((cx - 800) * 0.12 - raton.sx * 13 * s).toFixed(2)} ${((cy - 2030) * 0.10 - raton.sy * 6.5 * s).toFixed(2)})`);
+      }
+      capaSuelo.setAttribute("transform", `translate(${(-raton.sx * 22 * s).toFixed(2)} ${(-raton.sy * 10 * s).toFixed(2)})`);
 
-    const vbCambio = vb.x !== ultimoVbX || vb.y !== ultimoVbY || vb.width !== ultimoVbW;
-    ultimoVbX = vb.x; ultimoVbY = vb.y; ultimoVbW = vb.width;
-    if (raton.movido && !haciendoZoom && !dlg.open && (raton.sucio || vbCambio)) {
-      encender();
-      raton.sucio = false;
+      cieloFondo.actualizar(cy, raton.sx, raton.sy);
+      fondo.desplazar(raton.sx * 14, cy);
+      fondo.dibujar(t);
+
+      if (raton.movido && !haciendoZoom && !dlg.open && (raton.sucio || vbCambio)) {
+        encender();
+        raton.sucio = false;
+      }
     }
   }
   requestAnimationFrame(cuadro);

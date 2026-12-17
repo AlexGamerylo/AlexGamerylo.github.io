@@ -12,6 +12,7 @@
 
   const sistemaReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const conMovimiento = !(sistemaReduce && localStorage.getItem("animaciones") !== "si");
+  const liviano = matchMedia("(pointer: coarse)").matches || innerWidth <= 760;
 
   const svgMundo = document.getElementById("mundo");
   const contenedor = (window.ESCENA && window.ESCENA.personaje) || document.querySelector("#capa-suelo .personaje");
@@ -55,8 +56,11 @@
     el("ellipse", { cx: 860, cy: 832, rx: 195, ry: 44, fill: "url(#sombra-personaje)" }, sombra);
     const sombraPies = el("ellipse", { cx: 505, cy: 895, rx: 250, ry: 50, fill: "url(#sombra-personaje)" }, sombra);
 
-    /* Contenedor de poses con tinte de luz de luna y borde sutil hacia la luna */
-    const capaPoses = el("g", { class: "personaje-poses", filter: "url(#noche-personaje)" }, contenedor);
+    /* Contenedor de poses con tinte de luz de luna (sin desenfoques en modo liviano) */
+    const capaPoses = el("g", {
+      class: "personaje-poses",
+      filter: liviano ? "url(#noche-personaje-liviano)" : "url(#noche-personaje)"
+    }, contenedor);
     const rutas = new Set();
     const imagen = (archivo, padre) => {
       const href = `personaje/${archivo}.webp`;
@@ -137,12 +141,14 @@
 
       gsap.to(e, { resp: 1, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
 
-      const cuelloMundoX = 2 * (SEAT.x + (895 - ANCLA.x) * ESCALA);
-      addEventListener("pointermove", ev => {
-        const vb = svgMundo && svgMundo.viewBox ? svgMundo.viewBox.baseVal : null;
-        const cuelloX = vb && vb.width ? ((cuelloMundoX - vb.x) / vb.width) * innerWidth : innerWidth * 0.74;
-        mirar(gsap.utils.clamp(-1, 1, (ev.clientX - cuelloX) / (innerWidth * 0.5)) * 3);
-      });
+      if (!liviano) {
+        const cuelloMundoX = 2 * (SEAT.x + (895 - ANCLA.x) * ESCALA);
+        addEventListener("pointermove", ev => {
+          const vb = svgMundo && svgMundo.viewBox ? svgMundo.viewBox.baseVal : null;
+          const cuelloX = vb && vb.width ? ((cuelloMundoX - vb.x) / vb.width) * innerWidth : innerWidth * 0.74;
+          mirar(gsap.utils.clamp(-1, 1, (ev.clientX - cuelloX) / (innerWidth * 0.5)) * 3);
+        });
+      }
 
       (function parpadear() {
         if (!document.hidden && e.dormido < 0.5) {
