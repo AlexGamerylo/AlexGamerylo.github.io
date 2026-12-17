@@ -240,6 +240,13 @@
           <feMergeNode in="tenido"/>
         </feMerge>
       </filter>
+      <filter id="noche-personaje-liviano" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.86 0    0    0 0.005
+          0    0.90 0    0 0.012
+          0    0    1.05 0 0.028
+          0    0    0    1 0"/>
+      </filter>
 
       <!-- Capas ilustradas cargadas una sola vez y reutilizadas con <use> -->
       <image id="img-montanas" href="paisaje/montanas.webp" width="3061" height="1312" decoding="async"/>
@@ -322,7 +329,13 @@
   <section class="texto t-inicio" data-escena="inicio">
     <h1 class="letras">Jeremy Llerena</h1>
     <p>Estudiante de Ingeniería en Computación en la UEES. Hago juegos, apps y páginas web.</p>
-    <p class="pista">Baja para empezar</p>
+    <p class="pista" id="pista-inicio">
+      <svg class="pista-flecha" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+      </svg>
+      <span class="pista-texto-pc">Baja para empezar</span>
+      <span class="pista-texto-movil">Desliza hacia arriba</span>
+    </p>
   </section>
 
   <section class="texto t-sobremi" data-escena="sobremi">
@@ -472,6 +485,7 @@
     <p class="cielo-pie"><a class="enlace" href="https://github.com/AlexGamerylo" target="_blank" rel="noopener">github.com/AlexGamerylo</a></p>
   </section>
 
+  <button type="button" id="btn-siguiente" class="btn-siguiente" hidden></button>
   <ol id="puntos" aria-label="Escenas"></ol>
 </div>
 
